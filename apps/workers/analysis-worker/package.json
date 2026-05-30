@@ -1,0 +1,12 @@
+{
+  "name": "analysis-worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "bullmq": "^4.11.0",
+    "ioredis": "^5.3.2"
+  }
+}

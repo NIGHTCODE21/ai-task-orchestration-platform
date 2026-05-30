@@ -1,0 +1,23 @@
+{
+  "name": "ai-task-orchestration-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Distributed AI task orchestration demo with Redis, BullMQ, Socket.IO, and Next.js.",
+  "workspaces": [
+    "apps/api-gateway",
+    "apps/monitoring-service",
+    "apps/workers/*",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "start:redis": "node scripts/start-redis.js",
+    "start:redis:docker": "docker compose up -d redis",
+    "stop:redis": "docker compose down || echo \"Stop Redis manually if it was started locally.\"",
+    "install:all": "npm install",
+    "start:all": "concurrently \"cd apps/api-gateway && npm run dev\" \"cd apps/monitoring-service && npm run dev\" \"cd apps/workers/analysis-worker && npm run dev\" \"cd apps/workers/sentiment-worker && npm run dev\" \"cd apps/workers/summary-worker && npm run dev\" \"cd apps/frontend && npm run dev\"",
+    "lint": "echo 'No lint configured yet'"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
